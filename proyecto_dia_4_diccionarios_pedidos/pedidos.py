@@ -31,7 +31,16 @@ pedidos = [
 ]
 
 # 1. Gasto total por cliente
-
+gasto_por_cliente = {}
+for pedido in pedidos:
+    cliente = pedido["cliente"]
+    total_pedido = sum(producto["precio"] * producto["cantidad"])
+    if cliente in gasto_por_cliente:
+        gasto_por_cliente[cliente] += total_pedido
+    else:
+        gasto_por_cliente[cliente] = total_pedido
+    
+    print(f"Gasto total por clientes: {gasto_por_cliente}")
 # 2. Producto más vendido (en unidades)
 
 # 3. Catálogo de compras por cliente (sin duplicados)
