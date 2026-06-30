@@ -56,7 +56,7 @@ for pedido in pedidos:
         else:
             diccionario_productos_cantidad[nombre_producto] = cantidad_producto
 print("\nProducto más vendido (En unidades):")
-#Con max te saca el valor mas alto de la clave, pero sin key, daría un error
+#Con max te saca el valor mas alto de la clave, pero sin key, daría un resultado incorrecto
 #porque filtraría por el orden alfabético de las claves, basandose en la primera letra
 #de cada clave(Z > A en codigo ascii).
 #Con la key, le asignamos en este caso que filtre por el valor de cada clave, que es la cantidad de productos vendidos.
@@ -98,7 +98,13 @@ for cliente, productos in lista_productos_por_cliente.items():
 importe_minimo = float(input("\nIngrese el importe mínimo para filtrar pedidos: "))
 pedidos_filtrados = []
 for pedido in pedidos:
-    total_pedido = sum(producto.get("precio" , 0) * producto.get("cantidad" , 0) for producto in pedido["productos"])
+    try:
+        productos = pedido.get("productos")
+        total_pedido = sum(producto.get("precio" , 0) * producto.get("cantidad" , 0) for producto in pedido["productos"])
+    except (TypeError, ValueError):
+        print(f"Error al calcular el total del pedido para el cliente {pedido['cliente']}")
+        continue
+
     if total_pedido >= importe_minimo:
         pedidos_filtrados.append((pedido, total_pedido))
     
@@ -108,8 +114,12 @@ else:
     print(f"\nPedidos filtrados por importe mínimo: {importe_minimo:.2f}€" )
     for pedido, total_pedido in pedidos_filtrados:
         print(f"Cliente: {pedido['cliente']} - Total: {total_pedido:.2f}€")
+        for producto in pedido['productos']:
+            print(f"  Producto: {producto['nombre']}, Precio: {producto['precio']}, Cantidad: {producto['cantidad']}")
         
 # 5. Ranking de clientes por gasto total
 print("\nRanking de clientes por gasto total:")
+ranking = 0;
 for cliente, gasto_total in sorted(gasto_por_cliente.items(), key=lambda x: x[1], reverse=True):
-    print(f"{cliente}: {gasto_total:.2f} €")
+    ranking += 1
+    print(f"{ranking}º -> {cliente}: {gasto_total:.2f} €")
