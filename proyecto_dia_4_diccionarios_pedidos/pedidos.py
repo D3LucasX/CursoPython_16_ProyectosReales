@@ -95,18 +95,21 @@ print("\nCatálogo de compras por cliente (sin duplicados): ")
 for cliente, productos in lista_productos_por_cliente.items():
     print(f"{cliente}: {', '.join(productos.keys())}")
 # 4. Filtrar pedidos por importe mínimo (pedido por teclado)
-importe_minimo = float(input("\nIngrese el importe mínimo para filtrar pedidos: "))
-pedidos_filtrados = []
-for pedido in pedidos:
+while(True):
     try:
-        productos = pedido.get("productos")
-        total_pedido = sum(producto.get("precio" , 0) * producto.get("cantidad" , 0) for producto in pedido["productos"])
-    except (TypeError, ValueError):
-        print(f"Error al calcular el total del pedido para el cliente {pedido['cliente']}")
+        importe_minimo = float(input("\nIngrese el importe mínimo para filtrar pedidos: "))
+        break
+    except ValueError:
+        print("Por favor, ingrese un valor numérico válido.")
         continue
 
-    if total_pedido >= importe_minimo:
-        pedidos_filtrados.append((pedido, total_pedido))
+pedidos_filtrados = []
+for pedido in pedidos:
+        productos = pedido.get("productos")
+        total_pedido = sum(producto.get("precio" , 0) * producto.get("cantidad" , 0) for producto in pedido["productos"])
+    
+if total_pedido >= importe_minimo:
+    pedidos_filtrados.append((pedido, total_pedido))
     
 if not pedidos_filtrados:
     print("No hay pedidos que cumplan con el importe mínimo indicado\n")
