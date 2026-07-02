@@ -35,15 +35,13 @@ print("\n")
 #Para explicar lo que hago aqui, 
 mejorMesPorEmpleado = {}
 for empleado, meses in ventas.items():
-    mejor_mes = max(meses, key=lambda mes: sum(meses[mes]))
-    mejorMesPorEmpleado[empleado] = mejor_mes
-    for mes, ventas_mes in meses[mejor_mes].items():
-        totalEnMejorMes = sum(ventas_mes)
+    totales_mes = {mes: sum(ventas_mes) for mes, ventas_mes in meses.items()}
+    mejor_mes = max(totales_mes, key=totales_mes.get)
+    mejorMesPorEmpleado[empleado] = mejor_mes,totales_mes[mejor_mes]
     
-print("Mejor mes de cada empleado: ")
-for empleado, mes in mejorMesPorEmpleado.items():
-    print(f"{empleado} : {mes}")
-     
+for empleado,(mes,total) in mejorMesPorEmpleado.items():
+    print(f"Mejor mes de {empleado}: {mes} con {total}€")
+
 # 3. Venta individual más alta de la empresa
 vendedorTop = ""
 mesTop = ""
@@ -84,6 +82,8 @@ for empleado, total in sorted(totalAnualPorEmpleado.items(), key=lambda x: x[1],
         empleadoConBonus[empleado] = False
 print("\nRanking con bonus: ")
 print(f"\n(La media es {media_ventas:.2f}€)")
+ranking = 1
 for empleado, bonus in empleadoConBonus.items():
-    print(f"{empleado}: {"Con bonus" if bonus else "Sin bonus"}")
+    print(f"{ranking}º -> {empleado}: {'Con bonus' if bonus else 'Sin bonus'}")
+    ranking +=1
     
