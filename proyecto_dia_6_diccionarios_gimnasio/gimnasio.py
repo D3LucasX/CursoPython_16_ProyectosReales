@@ -26,10 +26,11 @@ gimnasio = {
 reservasPorActividad = {}
 for dia, actividades in gimnasio.items():
     for actividad, reservas in actividades.items():
-        if actividad in reservasPorActividad:
-            reservasPorActividad[actividad] += len(reservas)
-        else:
-            reservasPorActividad[actividad] = len(reservas)
+        #Con esto me ahorro el if else, porque lo que hace es que si la actividad
+        #no existe, lo crea con valor 0 y le suma la cantidad de resservas
+        #porque len(reservas) me da la cantidad de reservas de esa actividad
+        #y si ya existe, le suma la cantidad de reservas que ya tiene.
+        reservasPorActividad[actividad] = reservasPorActividad.get(actividad,0) + len(reservas)
             
 print("Total de reservas por actividad:")
 for actividad, total in reservasPorActividad.items():
@@ -60,11 +61,9 @@ socioMasActivo = {}
 for dia, actividades in gimnasio.items():
     for actividad, reservas in actividades.items():
         for socio in reservas:
-            if socio in socioMasActivo:
-                socioMasActivo[socio] +=1;
-            else:
-                socioMasActivo[socio] = 1
-
+            #aqui pasa lo mismo que en el punto 1, si el socio no existe, lo crea con
+            #valor 0, y le suma 1, si ya existe, le suma uno al valor actual.
+            socioMasActivo[socio] = socioMasActivo.get(socio, 0) + 1
 maximoSocio = max(socioMasActivo.values())
 ganadoresSocio = [socio for socio, total in socioMasActivo.items() if total == maximoSocio]
 fraseGanadoresSocio = ""
@@ -92,12 +91,3 @@ for socio, total in sorted(socioMasActivo.items(), key=lambda x: x[1], reverse=T
     estado = "Asiduo" if total > 3 else "Ocasional"
     print(f"{numeroSocios}º Socio: {socio} - {total} reservas - {estado}")
     numeroSocios += 1
-    #Simplificaciones posibles (no son errores, pero son más "pythonicas")
-
-El patrón de "si está en el diccionario suma, si no está lo crea" (líneas 29-32 y 63-66) se repite dos veces. Podrías simplificarlo con diccionario[clave] = diccionario.get(clave, 0) + 1 o usando collections.defaultdict(int).
-En el punto 5 (ranking), usas un contador manual numeroSocios que incrementas a mano. Podrías reemplazarlo con enumerate(sorted(...), start=1), que es más limpio y evita mantener una variable extra.
-Posible hueco funcional a revisar
-
-En el punto 4 (buscar actividad), el while True no tiene forma de salir si el usuario no encuentra la actividad que busca (solo sale cuando acierta). Si el ejercicio pedía poder cancelar la búsqueda, te falta una opción de salida (por ejemplo, escribir "salir").
-La función quitarTildes la aplicas solo al texto que escribe el usuario, comparándolo contra las claves originales de reservasPorActividad (que no tienen tildes). Funciona porque ninguna actividad actual lleva tilde, pero si mañana agregas una actividad con tilde en la clave (ej. "spinning" → "ciclismo indoor"), la comparación podría fallar porque solo estás "limpiando" un lado. Vale la pena tenerlo en mente.
-Nada de esto es grave — el código corre y resuelve bien los 5 puntos. Son sobre todo cuestiones de limpieza y robustez.
