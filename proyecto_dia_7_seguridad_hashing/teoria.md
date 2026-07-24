@@ -67,8 +67,8 @@ se lee en trozos (`chunks`) para no cargarlo todo en memoria de golpe:
 ```python
 def hash_de_archivo(ruta):
     hasher = hashlib.sha256()
-    with open(ruta, "rb") as f:          # "rb" = leer en binario
-        for bloque in iter(lambda: f.read(4096), b""):
+    with open(ruta, "rb") as archivo:          # "rb" = leer en binario
+        for bloque in iter(lambda: archivo.read(4096), b""):
             hasher.update(bloque)
     return hasher.hexdigest()
 ```
